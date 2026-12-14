@@ -1,0 +1,26 @@
+{
+    "id": "server-presets",
+    "name": "Server Presets",
+    "version": "1.0.0",
+    "description": "Adds a Presets button to the admin form for making a server: one click fills in CPU, memory, disk and the limits (small bot, bigger bot, Java or Lavalink, three sizes of Minecraft). The list is in backend/presets.php.",
+    "author": "reo",
+    "website": null,
+    "update_url": null,
+    "api_version": "RCYL_v26",
+    "backend": {
+        "routes": {},
+        "commands": [],
+        "schedules": [],
+        "providers": [],
+        "boot_hooks": ["backend/hooks/boot.php"]
+    },
+    "frontend": {
+        "build_strategy": "precompiled",
+        "entry_points": [],
+        "slots": [],
+        "routes": { "dashboardRouter": [], "serverRouter": [] }
+    },
+    "assets": [],
+    "permissions": [],
+    "feature_flags": []
+}

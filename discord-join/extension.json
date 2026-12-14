@@ -1,0 +1,26 @@
+{
+    "id": "orion-discord-join",
+    "name": "Orion Discord Join",
+    "version": "1.1.0",
+    "description": "When a member links their Discord account on the Account page, they are also added to the host's support server on Discord (Discord asks them to allow this first). Visitors can also create an account from a confirmed Discord or Google email. Needs /srv/pterodactyl/var/orion-discord.json; without that file the add-on does nothing.",
+    "author": "reo",
+    "website": null,
+    "update_url": null,
+    "api_version": "RCYL_v26",
+    "backend": {
+        "routes": {},
+        "commands": [],
+        "schedules": [],
+        "providers": [],
+        "boot_hooks": ["backend/hooks/boot.php"]
+    },
+    "frontend": {
+        "build_strategy": "precompiled",
+        "entry_points": [],
+        "slots": [],
+        "routes": { "dashboardRouter": [], "serverRouter": [] }
+    },
+    "assets": [],
+    "permissions": [],
+    "feature_flags": []
+}

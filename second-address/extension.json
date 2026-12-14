@@ -1,0 +1,26 @@
+{
+    "id": "second-address",
+    "name": "Second Address",
+    "version": "1.0.0",
+    "description": "Lets the panel also work under a second web address (panel.annie.monster) next to its main one. The list of extra names is in backend/hooks/boot.php.",
+    "author": "reo",
+    "website": null,
+    "update_url": null,
+    "api_version": "RCYL_v26",
+    "backend": {
+        "routes": {},
+        "commands": [],
+        "schedules": [],
+        "providers": [],
+        "boot_hooks": ["backend/hooks/boot.php"]
+    },
+    "frontend": {
+        "build_strategy": "precompiled",
+        "entry_points": [],
+        "slots": [],
+        "routes": { "dashboardRouter": [], "serverRouter": [] }
+    },
+    "assets": [],
+    "permissions": [],
+    "feature_flags": []
+}

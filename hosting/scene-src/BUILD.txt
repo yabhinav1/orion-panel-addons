@@ -1,0 +1,21 @@
+HOW TO REBUILD THE 3D ISLAND FILE
+
+scene.js in this folder is the source of the block island on the home page.
+The page loads the built copy, ../public/scene.js, which has three.js packed into it.
+Only rebuild when scene.js here was changed.
+
+On any computer with Node.js:
+
+  1. make an empty folder, copy scene.js into it, open a terminal there
+  2. npm init -y
+  3. npm install three@0.187.0 esbuild@0.28.2
+  4. npx esbuild scene.js --bundle --minify --format=esm --target=es2020 --outfile=scene-out.js
+  5. copy scene-out.js over ../public/scene.js
+  6. raise the version number in ../extension.json and in backend/OrionHosting.php (VERSION),
+     so browsers fetch the new file, then install as usual (install-on-orion.sh)
+
+Things worth knowing when changing it:
+  - VIEW (near the top) is the size of the island: smaller number = bigger island
+  - the island is placed on the empty box #island-spot of the home page
+  - it is drawn at a third of the size (half on phones) and scaled up, that gives the pixel look
+  - no WebGL in a browser: the page works the same, only without the island

@@ -1,0 +1,50 @@
+{
+    "id": "orion-subdomains",
+    "name": "Orion Subdomains",
+    "version": "1.3.0",
+    "description": "Gives a Minecraft server its own name (like myserver.example.org) so players can join without typing a port. The names live on one separate domain; the settings are in backend/settings.php and /srv/pterodactyl/var/orion-subdomains.json.",
+    "author": "reo",
+    "website": null,
+    "update_url": null,
+    "api_version": "RCYL_v26",
+    "backend": {
+        "routes": {
+            "client": {
+                "file": "backend/routes/client.php",
+                "middleware": []
+            }
+        },
+        "commands": [],
+        "schedules": [],
+        "providers": [],
+        "boot_hooks": [
+            "backend/hooks/boot.php"
+        ]
+    },
+    "frontend": {
+        "build_strategy": "precompiled",
+        "entry_points": [
+            "frontend/dist/subdomain.js"
+        ],
+        "slots": [],
+        "routes": {
+            "dashboardRouter": [],
+            "serverRouter": [
+                {
+                    "path": "subdomain",
+                    "label": "Subdomain",
+                    "module": "frontend/dist/subdomain.js",
+                    "export": "default",
+                    "permission": "settings.rename",
+                    "icon": "icon:RiGlobeAlt",
+                    "nestIds": [
+                        1
+                    ]
+                }
+            ]
+        }
+    },
+    "assets": [],
+    "permissions": [],
+    "feature_flags": []
+}

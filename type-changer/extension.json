@@ -1,0 +1,43 @@
+{
+    "id": "type-changer",
+    "name": "Server Type Changer",
+    "version": "1.0.1",
+    "description": "Adds a Server Type page to every server: its owner can switch it to another type (Python bot, Node.js bot, Java, Lavalink, Paper and so on). The admin picks which types are offered.",
+    "author": "reo",
+    "website": null,
+    "update_url": null,
+    "api_version": "RCYL_v26",
+    "backend": {
+        "routes": {
+            "client": {
+                "file": "backend/routes/client.php",
+                "middleware": []
+            }
+        },
+        "commands": [],
+        "schedules": [],
+        "providers": [],
+        "boot_hooks": []
+    },
+    "frontend": {
+        "build_strategy": "precompiled",
+        "entry_points": ["frontend/dist/type-changer.js"],
+        "slots": [],
+        "routes": {
+            "dashboardRouter": [],
+            "serverRouter": [
+                {
+                    "path": "type",
+                    "label": "Server Type",
+                    "module": "frontend/dist/type-changer.js",
+                    "export": "default",
+                    "permission": "settings.reinstall",
+                    "icon": "icon:RiArrowsRightLeft"
+                }
+            ]
+        }
+    },
+    "assets": [],
+    "permissions": [],
+    "feature_flags": []
+}

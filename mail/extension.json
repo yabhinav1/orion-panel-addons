@@ -1,0 +1,26 @@
+{
+    "id": "annie-mail",
+    "name": "Annie Mail",
+    "version": "1.0.0",
+    "description": "Makes the panel send its mails (new account, added to a server, password reset). First choice: noreply@annie.monster through Brevo. If that fails, or annie.monster is gone, it sends from noreply@annie.dpdns.org through Oracle's mail service. The logins are in /srv/pterodactyl/var/annie-mail.json on orion.",
+    "author": "reo",
+    "website": null,
+    "update_url": null,
+    "api_version": "RCYL_v26",
+    "backend": {
+        "routes": {},
+        "commands": [],
+        "schedules": [],
+        "providers": [],
+        "boot_hooks": ["backend/hooks/boot.php"]
+    },
+    "frontend": {
+        "build_strategy": "precompiled",
+        "entry_points": [],
+        "slots": [],
+        "routes": { "dashboardRouter": [], "serverRouter": [] }
+    },
+    "assets": [],
+    "permissions": [],
+    "feature_flags": []
+}

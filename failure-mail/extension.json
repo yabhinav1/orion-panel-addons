@@ -1,0 +1,26 @@
+{
+    "id": "orion-failure-mail",
+    "name": "Orion Failure Mail",
+    "version": "1.0.0",
+    "description": "Lets members switch on an email for two notices that the panel only showed inside the panel: a server install or reinstall that failed, and (for admins) an add-on error.",
+    "author": "reo",
+    "website": null,
+    "update_url": null,
+    "api_version": "RCYL_v26",
+    "backend": {
+        "routes": {},
+        "commands": [],
+        "schedules": [],
+        "providers": [],
+        "boot_hooks": ["backend/hooks/boot.php"]
+    },
+    "frontend": {
+        "build_strategy": "precompiled",
+        "entry_points": [],
+        "slots": [],
+        "routes": { "dashboardRouter": [], "serverRouter": [] }
+    },
+    "assets": [],
+    "permissions": [],
+    "feature_flags": []
+}

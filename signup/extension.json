@@ -1,0 +1,26 @@
+{
+    "id": "orion-signup",
+    "name": "Orion Sign-up",
+    "version": "1.2.1",
+    "description": "Opens \"Create account\" on the login page, but an account is only made after the person presses the link mailed to them. Also limits how many sign-up mails can go out. Settings are in backend/settings.php.",
+    "author": "reo",
+    "website": null,
+    "update_url": null,
+    "api_version": "RCYL_v26",
+    "backend": {
+        "routes": {},
+        "commands": [],
+        "schedules": [],
+        "providers": [],
+        "boot_hooks": ["backend/hooks/boot.php"]
+    },
+    "frontend": {
+        "build_strategy": "precompiled",
+        "entry_points": [],
+        "slots": [],
+        "routes": { "dashboardRouter": [], "serverRouter": [] }
+    },
+    "assets": [],
+    "permissions": [],
+    "feature_flags": []
+}
