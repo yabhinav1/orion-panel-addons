@@ -319,13 +319,18 @@ final class OrionHostingWatch
             }
             OrionHosting::ready();
             $request = request();
-            $ip = (string) ($request->header('CF-Connecting-IP') ?: $request->ip());
-            $country = strtoupper(substr((string) $request->header('CF-IPCountry'), 0, 2));
+            // version 2.14.2: nothing here is taken from a header the visitor can write. The address is the one
+            // the web server in front hands on (it must remove a forged CF-Connecting-IP and write X-Forwarded-For
+            // itself), and the country is looked up in our own list instead of read from CF-IPCountry.
+            $ip = OrionHosting::visitorIp($request);
+            $country = OrionHosting::countryOf($ip);
             $browser = self::browser((string) $request->userAgent());
             // the network, not the exact address: phones change their address all the time
             $net = str_contains($ip, ':') ? implode(':', array_slice(explode(':', $ip), 0, 3)) : implode('.', array_slice(explode('.', $ip), 0, 2));
             $print = hash('sha256', $browser.'|'.$country.'|'.$net);
-            $known = DB::table(self::LOGINS)->where('user_id', $user->id)->where('fingerprint', $print)->exists();
+            // before 2.14.2 the country was empty whenever the panel was not behind Cloudflare: those are still known
+            $before = hash('sha256', $browser.'||'.$net);
+            $known = DB::table(self::LOGINS)->where('user_id', $user->id)->whereIn('fingerprint', [$print, $before])->exists();
             DB::table(self::LOGINS)->updateOrInsert(['user_id' => $user->id, 'fingerprint' => $print], ['ip' => mb_substr($ip, 0, 64), 'seen_at' => now()]);
             if ($known) {
                 return;

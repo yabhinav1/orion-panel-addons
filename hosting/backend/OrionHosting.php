@@ -48,7 +48,7 @@ final class OrionHosting
     public const ID = 'orion-hosting';
 
     /** Same number as in extension.json. Browsers fetch the home page's 3D file again when it changes. */
-    public const VERSION = '2.14.1';
+    public const VERSION = '2.14.2';
 
     /**
      * Since 2.10 (2026-12-09, the owner asked): every server may use this much disk as spare memory,

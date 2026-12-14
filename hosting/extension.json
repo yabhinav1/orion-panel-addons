@@ -1,7 +1,7 @@
 {
     "id": "orion-hosting",
     "name": "Orion Hosting",
-    "version": "2.14.1",
+    "version": "2.14.2",
     "description": "A website in front of the panel: home page with plans (/home), status page (/status), rules (/rules), its own log in and sign-up pages (/login, /register) and \"My servers\" (/my-servers) where members create, renew, upgrade and pay and an owner's page for plans, stock, orders, status notes and settings (Admin -> Hosting). Free servers are renewed every few days; what is not renewed is suspended, then deleted. Members get mails and receipts, and can pay online (Razorpay: UPI, cards; NOWPayments: crypto); a paid order is finished by itself.",
     "author": "reo",
     "website": null,
