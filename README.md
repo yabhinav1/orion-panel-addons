@@ -9,6 +9,26 @@ They are published as they run there. That means two things:
 
 No keys, passwords or tokens are in this repository. Every add-on reads its secrets from a file or a setting on the server, never from the code.
 
+## What it looks like
+
+These are pages the `hosting` add-on puts in front of the panel, as visitors see them on Orion.
+
+| Home page | Log in |
+|---|---|
+| ![Home page](docs/screenshots/home.png) | ![Log in page with Discord and Google buttons](docs/screenshots/login.png) |
+
+| Status page | Help page |
+|---|---|
+| ![Status page with one box per machine](docs/screenshots/status.png) | ![Help page](docs/screenshots/help.png) |
+
+The whole home page, with features, plans and the steps to start: [docs/screenshots/plans.png](docs/screenshots/plans.png).
+
+## Where to start
+
+- [docs/INSTALL.md](docs/INSTALL.md): how to install an add-on, and the settings file each one needs.
+- [hosting/README.md](hosting/README.md): what the hosting add-on does, part by part.
+- Every other folder has a short `README.md` of its own.
+
 ## What is here
 
 | Folder | What it does |
@@ -23,7 +43,7 @@ No keys, passwords or tokens are in this repository. Every add-on reads its secr
 | `failure-mail` | Makes the Email switch work for two panel notices that could not be mailed (failed installs, add-on errors). |
 | `second-address` | Lets the panel answer under a second domain name. |
 | `avatar-fix` | Repairs broken profile pictures for members with animated avatars. |
-| `eggs` | Not an extension: PHP scripts run once inside the panel that adjust the stock Minecraft eggs (stable Paper builds only, newest Java first, whitelist off by default, lighter and faster defaults) and add a few more server types. |
+| `eggs` | Not an extension: PHP scripts run once inside the panel that adjust the stock Minecraft eggs (stable Paper builds only, newest Java first, whitelist off by default, lighter and faster defaults) and repair three stock types that came broken. |
 
 ## How an add-on is laid out
 
