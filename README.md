@@ -1,5 +1,7 @@
 # Orion panel add-ons
 
+[![Check](https://github.com/yabhinav1/orion-panel-addons/actions/workflows/check.yml/badge.svg)](https://github.com/yabhinav1/orion-panel-addons/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Add-ons for the [Reviactyl](https://github.com/reviactyl/panel) game panel, written for **Orion**, a small free host for Minecraft servers and Discord bots.
 
 They are published as they run there. That means two things:

@@ -1,0 +1,60 @@
+name: Check
+
+# Every file is checked for syntax on each push and pull request:
+# PHP, JavaScript, shell, Python and JSON. Nothing is installed or run.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PHP
+        run: |
+          php --version | head -1
+          bad=0
+          while IFS= read -r -d '' f; do
+            php -l "$f" > /dev/null || bad=1
+          done < <(find . -name '*.php' -not -path './.git/*' -print0)
+          exit $bad
+
+      - name: JavaScript
+        run: |
+          node --version
+          bad=0
+          while IFS= read -r -d '' f; do
+            node --check "$f" || bad=1
+          done < <(find . \( -name '*.js' -o -name '*.cjs' \) -not -path './.git/*' -print0)
+          exit $bad
+
+      - name: Shell
+        run: |
+          bad=0
+          while IFS= read -r -d '' f; do
+            bash -n "$f" || bad=1
+          done < <(find . -name '*.sh' -not -path './.git/*' -print0)
+          exit $bad
+
+      - name: Python
+        run: |
+          bad=0
+          while IFS= read -r -d '' f; do
+            python3 -m py_compile "$f" || bad=1
+          done < <(find . -name '*.py' -not -path './.git/*' -print0)
+          exit $bad
+
+      - name: JSON
+        run: |
+          bad=0
+          while IFS= read -r -d '' f; do
+            python3 -m json.tool "$f" > /dev/null || { echo "not valid JSON: $f"; bad=1; }
+          done < <(find . -name '*.json' -not -path './.git/*' -print0)
+          exit $bad
